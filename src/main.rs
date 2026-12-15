@@ -26,7 +26,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         panic!("Input is not a file!");
     }
 
-    let decoded = BASE64_STANDARD.decode(fs::read(input)?)?;
+    let decoded = BASE64_STANDARD.decode(fs::read(input)?.trim_ascii_end())?;
     
     fs::write(output, decoded)?;
 
